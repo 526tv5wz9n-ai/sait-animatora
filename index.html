@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Весёлый праздник — детский аниматор</title>
+  <style>
+    :root {
+      --navy: #15243d;
+      --blue: #2f80ed;
+      --pink: #ff4f7b;
+      --orange: #ff9f1c;
+      --green: #34c759;
+      --purple: #8b5cf6;
+      --light: #f7f9ff;
+      --card: #ffffff;
+      --text: #26364f;
+      --muted: #6b7a90;
+      --border: #e6ecf5;
+      --shadow: 0 18px 45px rgba(32, 53, 90, 0.12);
+      --radius: 26px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, Arial, sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 45%, #ffffff 100%);
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+    .top-note {
+      background: linear-gradient(90deg, var(--blue), #31c4ed);
+      color: #fff; font-weight: 700; font-size: 14px; text-align: center; padding: 10px 16px;
+    }
+    header {
+      position: sticky; top: 0; z-index: 50; backdrop-filter: blur(16px);
+      background: rgba(255, 255, 255, 0.88); border-bottom: 1px solid var(--border);
+    }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .logo { display: flex; align-items: center; gap: 12px; min-width: 210px; }
+
+    .site-logo-img {
+      width: 58px;
+      height: 58px;
+      object-fit: cover;
+      object-position: left center;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(255, 79, 123, 0.18);
+      background: #fff;
+      display: block;
+    }
+
+    .hero-logo-image {
+      width: min(500px, 84%);
+      height: auto;
+      display: block;
+      position: relative;
+      z-index: 2;
+      border-radius: 34px;
+      box-shadow: 0 24px 52px rgba(32,53,90,0.12);
+      background: rgba(255,255,255,0.88);
+      padding: 16px;
+    }
+
+    .logo-icon {
+      width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px;
+      background: linear-gradient(145deg, #ff4f7b, #ffb142); color: #fff; font-size: 24px;
+      box-shadow: 0 10px 25px rgba(255, 79, 123, 0.25);
+    }
+    .logo strong { display: block; color: var(--navy); font-size: 18px; line-height: 1.1; }
+    .logo span { color: var(--blue); font-size: 13px; font-weight: 700; }
+    .menu { display: flex; align-items: center; gap: 24px; font-weight: 700; font-size: 15px; }
+    .menu a { color: var(--navy); opacity: 0.86; transition: 0.2s; }
+    .menu a:hover { color: var(--pink); opacity: 1; }
+    .nav-actions { display: flex; align-items: center; gap: 16px; }
+    .phone { text-align: right; font-weight: 800; color: var(--navy); white-space: nowrap; }
+    .phone small { display: block; color: var(--muted); font-weight: 600; font-size: 12px; }
+    .btn {
+      border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 15px 22px; border-radius: 16px; font-weight: 800; color: #fff;
+      background: linear-gradient(135deg, var(--pink), #ff6b45);
+      box-shadow: 0 12px 28px rgba(255, 79, 123, 0.28); transition: transform 0.18s, box-shadow 0.18s; font-size: 15px;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 18px 34px rgba(255, 79, 123, 0.34); }
+    .btn.secondary { background: #fff; color: var(--navy); border: 1px solid var(--border); box-shadow: 0 10px 20px rgba(32, 53, 90, 0.08); }
+    .hero {
+      position: relative; overflow: hidden; padding: 74px 0 58px;
+      background: radial-gradient(circle at 12% 30%, rgba(255, 79, 123, 0.12), transparent 22%),
+        radial-gradient(circle at 80% 10%, rgba(47, 128, 237, 0.13), transparent 24%),
+        linear-gradient(180deg, #fff 0%, #f4f7ff 100%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1fr 0.95fr; gap: 54px; align-items: center; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px; background: #fff; color: var(--pink);
+      border: 1px solid #ffe0e8; padding: 10px 14px; border-radius: 999px; font-weight: 800;
+      box-shadow: 0 8px 20px rgba(255, 79, 123, 0.1); margin-bottom: 22px;
+    }
+    h1 { font-size: clamp(42px, 5.2vw, 78px); line-height: 0.96; color: var(--navy); letter-spacing: -2.5px; margin-bottom: 26px; }
+    h1 span { color: var(--pink); display: block; }
+    .lead { font-size: 20px; color: #526176; max-width: 620px; margin-bottom: 32px; }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 34px; }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 650px; }
+    .metric { background: rgba(255,255,255,0.78); border: 1px solid var(--border); border-radius: 22px; padding: 16px; box-shadow: 0 10px 28px rgba(32, 53, 90, 0.08); }
+    .metric strong { display: block; color: var(--navy); font-size: 22px; }
+    .metric span { color: var(--muted); font-size: 13px; font-weight: 700; }
+    .hero-card {
+      position: relative; min-height: 590px; border-radius: 40px;
+      background: linear-gradient(150deg, rgba(255,255,255,0.92), rgba(255,255,255,0.64)),
+        radial-gradient(circle at 72% 32%, rgba(255, 159, 28, 0.22), transparent 28%),
+        radial-gradient(circle at 20% 65%, rgba(139, 92, 246, 0.18), transparent 30%);
+      border: 1px solid var(--border); box-shadow: var(--shadow); overflow: hidden;
+    }
+
+    .hero-visual {
+      position: absolute;
+      inset: 28px 28px 170px 28px;
+      border-radius: 34px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #fff2f7 0%, #eef5ff 100%);
+      display: grid;
+      place-items: center;
+      padding: 30px;
+    }
+
+    .hero-logo-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 30px;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,0.7), rgba(255,255,255,0.34)),
+        radial-gradient(circle at 20% 20%, rgba(255,79,123,0.10), transparent 28%),
+        radial-gradient(circle at 80% 80%, rgba(47,128,237,0.10), transparent 28%);
+      border: 1px solid rgba(255,255,255,0.8);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.65);
+    }
+
+    .hero-logo-stage::before,
+    .hero-logo-stage::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(4px);
+      opacity: 0.95;
+    }
+
+    .hero-logo-stage::before {
+      width: 180px;
+      height: 180px;
+      left: -40px;
+      top: -40px;
+      background: radial-gradient(circle, rgba(255,79,123,0.23) 0%, rgba(255,79,123,0.06) 66%, transparent 68%);
+    }
+
+    .hero-logo-stage::after {
+      width: 220px;
+      height: 220px;
+      right: -60px;
+      bottom: -70px;
+      background: radial-gradient(circle, rgba(47,128,237,0.22) 0%, rgba(47,128,237,0.06) 66%, transparent 68%);
+    }
+
+    .logo-confetti {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .logo-confetti span {
+      position: absolute;
+      display: block;
+      border-radius: 999px;
+      box-shadow: 0 8px 18px rgba(32,53,90,0.10);
+    }
+
+    .logo-confetti span:nth-child(1) { width: 16px; height: 16px; left: 15%; top: 20%; background: #ff4f7b; }
+    .logo-confetti span:nth-child(2) { width: 26px; height: 26px; left: 18%; bottom: 20%; background: #ffb020; }
+    .logo-confetti span:nth-child(3) { width: 18px; height: 18px; right: 14%; top: 24%; background: #34c759; }
+    .logo-confetti span:nth-child(4) { width: 14px; height: 14px; right: 18%; bottom: 22%; background: #2f80ed; }
+    .logo-confetti span:nth-child(5) { width: 20px; height: 20px; left: 50%; top: 14%; margin-left: -10px; background: #8b5cf6; }
+    .logo-confetti span:nth-child(6) { width: 12px; height: 12px; left: 52%; bottom: 16%; margin-left: -6px; background: #ffd84d; }
+
+    .hero-brandmark {
+      position: relative;
+      z-index: 2;
+      width: min(430px, 86%);
+      border-radius: 34px;
+      padding: 38px 34px 34px;
+      background: rgba(255,255,255,0.68);
+      border: 1px solid rgba(255,255,255,0.88);
+      box-shadow: 0 24px 52px rgba(32,53,90,0.12);
+      backdrop-filter: blur(10px);
+      text-align: center;
+      color: var(--navy);
+    }
+
+    .brand-symbol-wrap {
+      position: relative;
+      width: 162px;
+      height: 162px;
+      margin: 0 auto 22px;
+      display: grid;
+      place-items: center;
+    }
+
+    .brand-symbol-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background:
+        conic-gradient(from 220deg, #ff4f7b, #ff7b64, #ffb020, #8b5cf6, #2f80ed, #ff4f7b);
+      box-shadow: 0 18px 36px rgba(120, 72, 196, 0.18);
+    }
+
+    .brand-symbol-ring::after {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.92);
+    }
+
+    .brand-symbol {
+      position: relative;
+      z-index: 2;
+      width: 104px;
+      height: 104px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #ff4f7b, #ff8a4c);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 18px 34px rgba(255,79,123,0.22);
+    }
+
+    .brand-symbol-badge {
+      font-size: 52px;
+      line-height: 1;
+      filter: drop-shadow(0 2px 1px rgba(255,255,255,0.18));
+    }
+
+    .brand-title {
+      font-size: clamp(30px, 3vw, 44px);
+      line-height: 1.02;
+      font-weight: 900;
+      letter-spacing: -1.2px;
+      margin-bottom: 10px;
+    }
+
+    .brand-subtitle {
+      font-size: 20px;
+      color: #3f79e0;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .brand-tagline {
+      display: inline-block;
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255,79,123,0.10), rgba(47,128,237,0.10));
+      color: #51627a;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.35;
+      max-width: 280px;
+    }
+
+.floating-note { position: absolute; left: 28px; right: 28px; bottom: 28px; background: #fff; border-radius: 22px; padding: 18px 22px; width: auto; box-shadow: 0 16px 35px rgba(32, 53, 90, 0.12); border: 1px solid var(--border); font-weight: 800; color: var(--navy); z-index: 4; }
+    .floating-note small { display: block; color: var(--muted); font-weight: 600; margin-top: 4px; }
+    section { padding: 80px 0; }
+    .section-head { text-align: center; max-width: 760px; margin: 0 auto 42px; }
+    .eyebrow { color: var(--pink); font-weight: 900; text-transform: uppercase; letter-spacing: 1.4px; font-size: 13px; margin-bottom: 10px; }
+    h2 { color: var(--navy); font-size: clamp(30px, 4vw, 46px); line-height: 1.05; letter-spacing: -1px; margin-bottom: 14px; }
+    .section-head p { color: var(--muted); font-size: 18px; }
+    .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; box-shadow: 0 16px 34px rgba(32, 53, 90, 0.08); transition: transform 0.18s, box-shadow 0.18s; }
+    .card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .icon { width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center; font-size: 28px; margin-bottom: 20px; }
+    .program-card { display: flex; flex-direction: column; min-height: 330px; }
+    .program-card h3, .card h3 { color: var(--navy); font-size: 21px; margin-bottom: 10px; }
+    .program-card p, .card p { color: var(--muted); font-weight: 600; margin-bottom: 18px; }
+    .program-info { display: flex; gap: 12px; flex-wrap: wrap; margin-top: auto; margin-bottom: 18px; color: #526176; font-size: 14px; font-weight: 800; }
+    .price { color: var(--blue); font-size: 23px; font-weight: 900; margin-bottom: 18px; }
+    .small-btn { border: 1px solid var(--border); background: #fff; color: var(--pink); font-weight: 900; padding: 12px 14px; border-radius: 14px; cursor: pointer; transition: 0.2s; }
+    .small-btn:hover { background: #fff1f5; border-color: #ffd1dd; }
+    .about-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 38px; align-items: center; }
+    .about-photo { min-height: 420px; border-radius: 36px; background: radial-gradient(circle at 30% 20%, #fff 0 8%, transparent 9%), radial-gradient(circle at 70% 20%, #ff9fc0 0 10%, transparent 11%), linear-gradient(145deg, #ffe9f0, #eaf4ff); border: 1px solid var(--border); box-shadow: var(--shadow); display: grid; place-items: center; position: relative; overflow: hidden; }
+    .about-photo .face { width: 230px; height: 230px; border-radius: 50%; background: radial-gradient(circle at 35% 40%, #15243d 0 5%, transparent 6%), radial-gradient(circle at 65% 40%, #15243d 0 5%, transparent 6%), radial-gradient(circle at 50% 62%, #ff4f7b 0 6%, transparent 7%), #ffd7c2; box-shadow: 0 20px 0 90px #ff4f7b, 0 30px 70px rgba(255,79,123,.2); }
+    .about-content .feature-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 26px 0; }
+    .feature { padding: 16px; border: 1px solid var(--border); border-radius: 18px; background: #fff; font-weight: 800; color: var(--navy); }
+    .gallery { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 18px; }
+    .gallery-item { min-height: 190px; border-radius: 24px; background: linear-gradient(145deg, #fff0f5, #eaf5ff); border: 1px solid var(--border); box-shadow: 0 12px 26px rgba(32, 53, 90, 0.08); position: relative; overflow: hidden; }
+    .gallery-item.big { grid-row: span 2; min-height: 398px; }
+    .gallery-item::after { content: "🎈 🎉 ✨"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 40px; letter-spacing: 12px; opacity: 0.84; }
+    .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .review-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .avatar { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #ff9fc0, #ffd7c2); display: grid; place-items: center; font-weight: 900; color: #fff; }
+    .stars { color: #ffb000; font-weight: 900; letter-spacing: 1px; }
+    .contact { background: linear-gradient(145deg, #eef6ff, #fff4f8); }
+    .contact-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 30px; align-items: start; }
+    .contact-card { background: #fff; border: 1px solid var(--border); border-radius: 30px; padding: 30px; box-shadow: var(--shadow); }
+    .contact-list { display: grid; gap: 16px; margin-top: 22px; font-weight: 800; color: var(--navy); }
+    .form { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 8px; }
+    .field.full { grid-column: 1 / -1; }
+    label { font-weight: 900; color: var(--navy); font-size: 14px; }
+    input, select, textarea {
+      width: 100%; border: 1px solid var(--border); border-radius: 15px; padding: 14px 15px;
+      font: inherit; outline: none; color: var(--text); background: #fbfdff; transition: 0.2s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 4px rgba(47, 128, 237, 0.12); background: #fff; }
+    textarea { min-height: 110px; resize: vertical; }
+    .agree { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--muted); font-weight: 700; }
+    .agree input { width: auto; margin-top: 4px; }
+    .form-message { display: none; grid-column: 1 / -1; padding: 16px; border-radius: 18px; background: #ecfff1; color: #137a31; font-weight: 900; border: 1px solid #c8f3d2; }
+    .form-message.show { display: block; }
+    footer { padding: 34px 0; border-top: 1px solid var(--border); background: #fff; color: var(--muted); font-weight: 700; }
+    .footer-grid { display: flex; justify-content: space-between; gap: 24px; align-items: center; flex-wrap: wrap; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(21, 36, 61, 0.5); display: none; align-items: center; justify-content: center; padding: 22px; z-index: 200; }
+    .modal-backdrop.show { display: flex; }
+    .modal { width: min(560px, 100%); background: #fff; border-radius: 30px; padding: 30px; box-shadow: 0 30px 80px rgba(0,0,0,.22); position: relative; }
+    .modal h3 { font-size: 28px; color: var(--navy); margin-bottom: 12px; }
+    .modal p { color: var(--muted); font-weight: 700; margin-bottom: 20px; }
+    .close-modal { position: absolute; right: 20px; top: 18px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: #f2f5fa; cursor: pointer; font-size: 20px; color: var(--navy); font-weight: 900; }
+    .toast { position: fixed; right: 24px; bottom: 24px; background: #15243d; color: #fff; padding: 16px 20px; border-radius: 18px; box-shadow: 0 16px 40px rgba(21,36,61,.26); display: none; z-index: 300; font-weight: 800; max-width: 360px; }
+    .toast.show { display: block; animation: toastIn 0.25s ease-out; }
+    @keyframes toastIn { from { transform: translateY(12px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    .review-photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-bottom: 32px;
+    }
+
+    .review-photo-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 16px 34px rgba(32, 53, 90, 0.1);
+      cursor: pointer;
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+
+    .review-photo-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+
+    .review-photo-card img {
+      width: 100%;
+      height: 245px;
+      object-fit: cover;
+      display: block;
+      background: #eef6ff;
+    }
+
+    .review-photo-body {
+      padding: 16px 18px 18px;
+    }
+
+    .review-photo-body strong {
+      display: block;
+      color: var(--navy);
+      font-size: 17px;
+      margin-bottom: 5px;
+    }
+
+    .review-photo-body span {
+      display: block;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    .reviews-note {
+      margin-top: 26px;
+      padding: 20px 24px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #fff4f8, #eef6ff);
+      border: 1px solid var(--border);
+      color: var(--navy);
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .image-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(21, 36, 61, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      z-index: 260;
+    }
+
+    .image-lightbox.show {
+      display: flex;
+    }
+
+    .image-lightbox-content {
+      width: min(1000px, 100%);
+      max-height: 86vh;
+      background: #fff;
+      border-radius: 28px;
+      padding: 18px;
+      box-shadow: 0 30px 90px rgba(0,0,0,.28);
+      position: relative;
+    }
+
+    .image-lightbox-content img {
+      width: 100%;
+      max-height: 72vh;
+      object-fit: contain;
+      border-radius: 20px;
+      display: block;
+      background: #f7f9ff;
+    }
+
+    .image-lightbox-caption {
+      color: var(--navy);
+      font-weight: 900;
+      padding: 14px 4px 0;
+      text-align: center;
+    }
+
+    .close-lightbox {
+      position: absolute;
+      right: 16px;
+      top: 16px;
+      width: 38px;
+      height: 38px;
+      border: 0;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--navy);
+      cursor: pointer;
+      font-size: 22px;
+      font-weight: 900;
+      box-shadow: 0 8px 20px rgba(32, 53, 90, 0.18);
+    }
+
+    @media (max-width: 980px) {
+      .review-photo-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .review-photo-card img {
+        height: 260px;
+      }
+    }
+
+
+
+    @media (max-width: 620px) {
+      .hero-brandmark {
+        width: min(320px, 92%);
+        padding: 28px 22px 24px;
+      }
+
+      .brand-symbol-wrap {
+        width: 128px;
+        height: 128px;
+        margin-bottom: 18px;
+      }
+
+      .brand-symbol {
+        width: 82px;
+        height: 82px;
+        border-radius: 22px;
+      }
+
+      .brand-symbol-badge {
+        font-size: 40px;
+      }
+
+      .brand-subtitle {
+        font-size: 17px;
+      }
+
+      .brand-tagline {
+        font-size: 13px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .hero-brandmark {
+        width: min(320px, 92%);
+        padding: 30px;
+      }
+
+      .brand-icon {
+        width: 70px;
+        height: 70px;
+        font-size: 38px;
+      }
+
+      .brand-subtitle {
+        font-size: 16px;
+      }
+
+      .brand-tagline {
+        font-size: 13px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .review-photo-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .review-photo-card img {
+        height: 250px;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .menu { display: none; }
+      .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero-card { min-height: 390px; }
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      .reviews { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: 1fr 1fr; }
+      .gallery-item.big { grid-column: span 2; min-height: 260px; }
+      h1 { letter-spacing: -1.4px; }
+    }
+    @media (max-width: 620px) {
+      .container { width: min(100% - 26px, 1180px); }
+      .nav { min-height: auto; padding: 14px 0; }
+      .phone { display: none; }
+      .btn { padding: 13px 15px; font-size: 14px; }
+      .hero { padding: 44px 0; }
+      .hero-actions, .footer-grid { flex-direction: column; align-items: stretch; }
+      .metrics, .cards, .about-content .feature-list, .gallery, .form { grid-template-columns: 1fr; }
+      .gallery-item.big { grid-column: auto; }
+      .hero-card { min-height: 320px; }
+      .floating-note { width: calc(100% - 44px); left: 22px; bottom: 22px; }
+      section { padding: 56px 0; }
+      .logo strong { font-size: 16px; }
+      .logo span { font-size: 12px; }
+    }
+
+    @media (max-width: 980px) {
+      .review-photo-grid { grid-template-columns: repeat(2, 1fr); }
+      .review-photo-card img { height: 260px; }
+    }
+
+    @media (max-width: 620px) {
+      .review-photo-grid { grid-template-columns: 1fr; }
+      .review-photo-card img { height: 250px; }
+      .hero-logo-image { width: min(360px, 96%); padding: 12px; border-radius: 24px; }
+    }
+
+  
+    @media (max-width: 980px) {
+      .hero-card { min-height: 540px; }
+      .hero-visual { inset: 24px 24px 150px 24px; }
+      .hero-logo-image { width: min(420px, 88%); }
+      .review-photo-grid { grid-template-columns: repeat(2, 1fr); }
+      .review-photo-card img { height: 230px; }
+    }
+
+    @media (max-width: 620px) {
+      .hero-card { min-height: 500px; }
+      .hero-visual { inset: 18px 18px 132px 18px; padding: 18px; }
+      .hero-logo-image { width: min(320px, 92%); padding: 10px; border-radius: 20px; }
+      .floating-note { left: 18px; right: 18px; bottom: 18px; padding: 14px 16px; }
+      .review-photo-grid { grid-template-columns: 1fr; }
+      .review-photo-card img { height: 220px; }
+    }
+
+</style>
+</head>
+<body>
+  <div class="top-note">Демо-сайт с имитацией функционала: онлайн-заявка, выбор программы и всплывающие уведомления</div>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#home" aria-label="На главную">
+        <img class="site-logo-img" src="images/logo_animator.png" alt="Логотип Весёлый праздник" /><div><strong>Весёлый праздник</strong><span>детский аниматор</span></div>
+      </a>
+      <nav class="menu" aria-label="Главное меню">
+        <a href="#home">Главная</a><a href="#about">Об аниматоре</a><a href="#programs">Программы</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
+      </nav>
+      <div class="nav-actions"><div class="phone">+7 (999) 123-45-67<small>ежедневно 9:00–21:00</small></div><a class="btn" href="#contacts">Оставить заявку</a></div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">✨ Детские праздники под ключ</div>
+          <h1>Яркие праздники <span>для ваших детей</span></h1>
+          <p class="lead">Проведу день рождения, выпускной, семейное мероприятие или детский праздник с играми, конкурсами и доброжелательной атмосферой.</p>
+          <div class="hero-actions"><a class="btn" href="#programs">Выбрать программу 🎁</a><button class="btn secondary" type="button" onclick="openQuickModal()">Быстрый вопрос 💬</button></div>
+          <div class="metrics"><div class="metric"><strong>100+</strong><span>проведенных праздников</span></div><div class="metric"><strong>3+</strong><span>года опыта</span></div><div class="metric"><strong>4.9/5</strong><span>оценка родителей</span></div></div>
+        </div>
+        <div class="hero-card" aria-label="Визуальный блок аниматора"><div class="hero-visual">
+            <div class="hero-logo-stage" aria-label="Логотип сайта">
+              <div class="logo-confetti" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <img class="hero-logo-image" src="images/logo_animator.png" alt="Логотип Весёлый праздник — детский аниматор" />
+            </div>
+          </div>
+          <div class="floating-note">Безопасно, весело и по возрасту<small>индивидуальный подход к каждому празднику</small></div></div>
+      </div>
+    </section>
+    <section id="programs">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">Каталог услуг</div><h2>Популярные программы праздников</h2><p>Выберите подходящий формат мероприятия. Кнопка «Выбрать» автоматически подставит программу в форму заявки.</p></div>
+        <div class="cards">
+          <article class="card program-card"><div class="icon" style="background:#f3e8ff;color:#8b5cf6">🎂</div><h3>День рождения</h3><p>Классические игры, конкурсы, танцы и тематические задания для детей.</p><div class="program-info"><span>3–10 лет</span><span>1,5–2 часа</span></div><div class="price">от 5 000 ₽</div><button class="small-btn" onclick="chooseProgram('День рождения')">Выбрать программу →</button></article>
+          <article class="card program-card"><div class="icon" style="background:#eaf3ff;color:#2f80ed">🎓</div><h3>Выпускной</h3><p>Праздничная программа для детского сада и начальной школы.</p><div class="program-info"><span>5–12 лет</span><span>1,5–2 часа</span></div><div class="price">от 6 000 ₽</div><button class="small-btn" onclick="chooseProgram('Выпускной')">Выбрать программу →</button></article>
+          <article class="card program-card"><div class="icon" style="background:#eaffef;color:#34c759">🎈</div><h3>Аниматор на дом</h3><p>Уютный праздник дома или на даче с адаптацией под возраст детей.</p><div class="program-info"><span>2–9 лет</span><span>1–1,5 часа</span></div><div class="price">от 4 500 ₽</div><button class="small-btn" onclick="chooseProgram('Аниматор на дом')">Выбрать программу →</button></article>
+          <article class="card program-card"><div class="icon" style="background:#fff4d9;color:#ff9f1c">⭐</div><h3>Квесты</h3><p>Захватывающие задания, загадки и командные испытания для детей.</p><div class="program-info"><span>6–12 лет</span><span>1,5 часа</span></div><div class="price">от 5 500 ₽</div><button class="small-btn" onclick="chooseProgram('Квесты')">Выбрать программу →</button></article>
+        </div>
+      </div>
+    </section>
+    <section id="about" style="background:#fbfdff">
+      <div class="container about-grid">
+        <div class="about-photo"><div class="face" aria-hidden="true"></div></div>
+        <div class="about-content"><div class="eyebrow">Об аниматоре</div><h2>Праздник, который запомнится детям и родителям</h2><p class="lead">Я провожу детские мероприятия в семейном, доброжелательном формате: учитываю возраст детей, тематику праздника, пожелания родителей и особенности площадки.</p><div class="feature-list"><div class="feature">🏆 Опыт более 3 лет</div><div class="feature">🧸 Программы по возрасту</div><div class="feature">💬 Быстрая связь</div><div class="feature">🔒 Безопасный формат</div></div><a class="btn" href="#contacts">Обсудить праздник</a></div>
+      </div>
+    </section>
+    <section id="reviews" style="background:#fbfdff">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Отзывы</div>
+          <h2>Фотоотзывы клиентов</h2>
+          <p>В разделе представлены реалистичные демонстрационные фотографии и короткие отзывы, которые помогают показать атмосферу детских праздников и сформировать доверие к аниматору.</p>
+        </div>
+
+        <div class="review-photo-grid">
+          <article class="review-photo-card" onclick="openImageLightbox('images/review_real_1.png', 'Анна, мама именинника: Праздник прошел легко и весело: дети были вовлечены с первых минут.')">
+            <img src="images/review_real_1.png" alt="Анна, мама именинника" />
+            <div class="review-photo-body">
+              <strong>Анна, мама именинника</strong>
+              <span>Праздник прошел легко и весело: дети были вовлечены с первых минут.</span>
+            </div>
+          </article>
+          <article class="review-photo-card" onclick="openImageLightbox('images/review_real_2.png', 'Мария, организатор: Программа получилась яркой, понятной и подходящей для семейного формата.')">
+            <img src="images/review_real_2.png" alt="Мария, организатор" />
+            <div class="review-photo-body">
+              <strong>Мария, организатор</strong>
+              <span>Программа получилась яркой, понятной и подходящей для семейного формата.</span>
+            </div>
+          </article>
+          <article class="review-photo-card" onclick="openImageLightbox('images/review_real_3.png', 'Елена, заказчик: Все детали праздника были согласованы заранее, без лишней суеты.')">
+            <img src="images/review_real_3.png" alt="Елена, заказчик" />
+            <div class="review-photo-body">
+              <strong>Елена, заказчик</strong>
+              <span>Все детали праздника были согласованы заранее, без лишней суеты.</span>
+            </div>
+          </article>
+          <article class="review-photo-card" onclick="openImageLightbox('images/review_real_4.png', 'Иван, гость мероприятия: Было много игр, конкурсов и живых эмоций — атмосфера получилась очень теплой.')">
+            <img src="images/review_real_4.png" alt="Иван, гость мероприятия" />
+            <div class="review-photo-body">
+              <strong>Иван, гость мероприятия</strong>
+              <span>Было много игр, конкурсов и живых эмоций — атмосфера получилась очень теплой.</span>
+            </div>
+          </article>
+          <article class="review-photo-card" onclick="openImageLightbox('images/review_real_5.png', 'Ксения, мама участника: Понравилось, что программа была адаптирована под возраст детей.')">
+            <img src="images/review_real_5.png" alt="Ксения, мама участника" />
+            <div class="review-photo-body">
+              <strong>Ксения, мама участника</strong>
+              <span>Понравилось, что программа была адаптирована под возраст детей.</span>
+            </div>
+          </article>
+          <article class="review-photo-card" onclick="openImageLightbox('images/review_real_6.png', 'Дмитрий, организатор встречи: Все прошло организованно: понятная коммуникация и хорошее настроение.')">
+            <img src="images/review_real_6.png" alt="Дмитрий, организатор встречи" />
+            <div class="review-photo-body">
+              <strong>Дмитрий, организатор встречи</strong>
+              <span>Все прошло организованно: понятная коммуникация и хорошее настроение.</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="reviews">
+          <article class="card">
+            <div class="review-head"><div class="avatar">А</div><div><strong>Анна, мама именинника</strong><div class="stars">★★★★★</div></div></div>
+            <p>Праздник прошел легко и весело: дети быстро включились в программу, а родители смогли спокойно наслаждаться мероприятием.</p>
+          </article>
+          <article class="card">
+            <div class="review-head"><div class="avatar">М</div><div><strong>Мария, организатор</strong><div class="stars">★★★★★</div></div></div>
+            <p>Понравился дружелюбный формат: программа получилась яркой, понятной и действительно подходящей для семейного праздника.</p>
+          </article>
+          <article class="card">
+            <div class="review-head"><div class="avatar">Д</div><div><strong>Дмитрий, заказчик</strong><div class="stars">★★★★★</div></div></div>
+            <p>Сайт помог быстро оставить заявку и выбрать программу. Все детали были согласованы заранее, без лишних сложностей.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+<section class="contact" id="contacts">
+      <div class="container contact-grid">
+        <div class="contact-card"><div class="eyebrow">Контакты</div><h2>Оставьте заявку на праздник</h2><p>Заполните форму, и аниматор свяжется с вами для уточнения даты, формата мероприятия и подходящей программы.</p><div class="contact-list"><div>📞 +7 (999) 123-45-67</div><div>💬 WhatsApp / Telegram</div><div>📍 Город и область</div><div>⏰ Ежедневно с 9:00 до 21:00</div></div></div>
+        <div class="contact-card">
+          <form class="form" id="requestForm">
+            <div class="field"><label for="name">Имя</label><input id="name" name="name" type="text" placeholder="Ваше имя" required /></div>
+            <div class="field"><label for="phone">Телефон</label><input id="phone" name="phone" type="tel" placeholder="+7 ___ ___-__-__" required /></div>
+            <div class="field"><label for="date">Дата мероприятия</label><input id="date" name="date" type="date" required /></div>
+            <div class="field"><label for="program">Программа</label><select id="program" name="program" required><option value="">Выберите программу</option><option>День рождения</option><option>Выпускной</option><option>Аниматор на дом</option><option>Квесты</option><option>Нужна консультация</option></select></div>
+            <div class="field full"><label for="comment">Комментарий</label><textarea id="comment" name="comment" placeholder="Возраст детей, место проведения, пожелания"></textarea></div>
+            <div class="field full agree"><input id="agree" type="checkbox" required /><label for="agree">Я согласен(на) на обработку персональных данных и ознакомлен(а) с политикой конфиденциальности.</label></div>
+            <div class="form-message" id="formMessage">✅ Заявка успешно отправлена! Это демо-режим: данные никуда не передаются.</div>
+            <button class="btn field full" type="submit">Отправить заявку</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container footer-grid"><div class="logo"><img class="site-logo-img" src="images/logo_animator.png" alt="Логотип Весёлый праздник" /><div><strong>Весёлый праздник</strong><span>детский аниматор</span></div></div><div>© 2026. Демо-сайт для курсовой работы «Разработка сайта аниматора».</div></div></footer>
+  <div class="modal-backdrop" id="quickModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="quickTitle"><button class="close-modal" type="button" onclick="closeQuickModal()">×</button><h3 id="quickTitle">Быстрый вопрос</h3><p>В реальном сайте здесь может быть быстрый чат или форма обратной связи. В демо-версии окно имитирует дополнительный канал коммуникации.</p><form class="form" id="quickForm"><div class="field full"><label for="quickName">Ваше имя</label><input id="quickName" type="text" placeholder="Имя" required /></div><div class="field full"><label for="quickText">Вопрос</label><textarea id="quickText" placeholder="Например: свободна ли дата 15 июня?" required></textarea></div><button class="btn field full" type="submit">Отправить вопрос</button></form></div></div>
+  <div class="image-lightbox" id="imageLightbox">
+    <div class="image-lightbox-content">
+      <button class="close-lightbox" type="button" onclick="closeImageLightbox()">×</button>
+      <img id="lightboxImage" src="" alt="Фото отзыва" />
+      <div class="image-lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script>
+    const toast = document.getElementById('toast');
+    const form = document.getElementById('requestForm');
+    const formMessage = document.getElementById('formMessage');
+    const programSelect = document.getElementById('program');
+    const modal = document.getElementById('quickModal');
+    const quickForm = document.getElementById('quickForm');
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3200);
+    }
+    function chooseProgram(programName) {
+      programSelect.value = programName;
+      document.getElementById('contacts').scrollIntoView({ behavior: 'smooth' });
+      showToast('Программа «' + programName + '» добавлена в форму заявки');
+    }
+    function openQuickModal() { modal.classList.add('show'); }
+    function closeQuickModal() { modal.classList.remove('show'); }
+    modal.addEventListener('click', function(event) { if (event.target === modal) closeQuickModal(); });
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+      formMessage.classList.add('show');
+      showToast('Заявка принята в демо-режиме');
+      form.reset();
+      setTimeout(() => formMessage.classList.remove('show'), 6000);
+    });
+    quickForm.addEventListener('submit', function(event) {
+      event.preventDefault();
+      closeQuickModal();
+      showToast('Вопрос отправлен в демо-режиме');
+      quickForm.reset();
+    });
+
+    function openImageLightbox(src, caption) {
+      document.getElementById('lightboxImage').src = src;
+      document.getElementById('lightboxCaption').textContent = caption;
+      document.getElementById('imageLightbox').classList.add('show');
+    }
+
+    function closeImageLightbox() {
+      document.getElementById('imageLightbox').classList.remove('show');
+      document.getElementById('lightboxImage').src = '';
+    }
+
+    document.getElementById('imageLightbox').addEventListener('click', function(event) {
+      if (event.target === this) closeImageLightbox();
+    });
+
+  </script>
+</body>
+</html>
